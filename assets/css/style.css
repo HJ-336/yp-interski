@@ -196,12 +196,13 @@ h4 { font-size: 1rem; letter-spacing: -0.01em; }
 .hero-veil {
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   background:
     linear-gradient(90deg, rgba(6, 10, 16, 0.72) 0%, rgba(6, 10, 16, 0.46) 38%, rgba(6, 10, 16, 0.08) 72%, rgba(6, 10, 16, 0) 100%),
     linear-gradient(180deg, rgba(8, 12, 18, 0.5) 0%, rgba(8, 12, 18, 0.08) 26%, rgba(8, 12, 18, 0.22) 52%, rgba(8, 12, 18, 0.55) 78%, rgba(8, 12, 18, 0.85) 100%);
 }
-.hero-inner { position: relative; z-index: 1; width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad-x) 64px; }
+.hero-inner { position: relative; z-index: 2; width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad-x) 64px; }
 .hero .eyebrow { color: rgba(255, 255, 255, 0.82); }
 .hero .hero-en {
   font-size: clamp(0.6rem, 1.05vw, 0.78rem);
