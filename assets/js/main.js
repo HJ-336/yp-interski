@@ -2,14 +2,184 @@
 (function () {
   "use strict";
 
-  /* ---------- nav : scroll state ---------- */
+  /* ---------- nav : glass over hero, solid after ---------- */
   var nav = document.getElementById("nav");
+  var heroEl = document.getElementById("hero");
   function onScroll() {
-    if (window.scrollY > 8) nav.style.backgroundColor = "rgba(255,255,255,0.97)";
-    else nav.style.backgroundColor = "rgba(255,255,255,0.72)";
+    var solid = heroEl ? heroEl.getBoundingClientRect().bottom < 88 : window.scrollY > 80;
+    nav.classList.toggle("is-solid", solid);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  /* ---------- hero : 끊김 없이 움직이는 배경 ---------- */
+  (function heroSlideshow() {
+    var box = document.getElementById("heroSlides");
+    if (!box) return;
+
+    var PHOTO_MS = 6800;
+    var MEDIA = [
+      { s: "p01", pos: "center 55%" },
+      { s: "p02", pos: "center 40%" },
+      { s: "clip01", v: 1, dur: 7.6, pos: "center 45%" },
+      { s: "p03", pos: "center 35%" },
+      { s: "p04", pos: "center 45%" },
+      { s: "p05", pos: "center 30%" },
+      { s: "p06", pos: "center 28%" },
+      { s: "p07", pos: "center 45%" },
+      { s: "p08", pos: "center 30%" },
+      { s: "p09", pos: "center 45%" },
+      { s: "p10", pos: "center 45%" },
+      { s: "p11", pos: "center 32%" },
+      { s: "p12", pos: "center 50%" },
+      { s: "p13", pos: "center 45%" },
+      { s: "p14", pos: "center 32%" },
+      { s: "clip02", v: 1, dur: 9.1, pos: "center 42%" },
+      { s: "p15", pos: "center 30%" },
+      { s: "p16", pos: "center 30%" },
+      { s: "p17", pos: "center 28%" },
+      { s: "p18", pos: "center 28%" }
+    ];
+    var N = MEDIA.length;
+    var BASE = "assets/media/hero/";
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var layers = [];
+    var current = -1;
+    var zTop = 0;
+    var timer = null;
+    var paused = false;
+
+    MEDIA.forEach(function (item, i) {
+      var el = document.createElement("div");
+      el.className = "hero-slide";
+      var node;
+      if (item.v) {
+        node = document.createElement("video");
+        node.muted = true;
+        node.defaultMuted = true;
+        node.playsInline = true;
+        node.setAttribute("muted", "");
+        node.setAttribute("playsinline", "");
+        node.setAttribute("preload", "none");
+        node.poster = BASE + item.s + ".jpg";
+      } else {
+        node = document.createElement("img");
+        node.alt = "";
+        node.decoding = "async";
+      }
+      node.style.objectPosition = item.pos || "center 35%";
+      el.appendChild(node);
+      box.appendChild(el);
+      layers.push(el);
+      void i;
+    });
+
+    function load(i) {
+      var el = layers[i];
+      if (!el || el.dataset.loaded) return;
+      var item = MEDIA[i];
+      var node = el.firstChild;
+      var src = BASE + item.s;
+      if (item.v) {
+        node.src = src + ".mp4";
+      } else {
+        node.srcset = src + "-m.jpg 900w, " + src + ".jpg 1920w";
+        node.sizes = "100vw";
+        node.src = src + ".jpg";
+      }
+      el.dataset.loaded = "1";
+    }
+
+    function ken(img, i) {
+      if (reduce || !img.animate) return;
+      if (img._kb) img._kb.cancel();
+      var frames = i % 2
+        ? [{ transform: "scale(1.15) translate3d(1.1%, 0.9%, 0)" }, { transform: "scale(1.03) translate3d(0, 0, 0)" }]
+        : [{ transform: "scale(1.03) translate3d(0, 0, 0)" }, { transform: "scale(1.15) translate3d(-1.1%, -0.9%, 0)" }];
+      img._kb = img.animate(frames, { duration: PHOTO_MS + 1600, easing: "linear", fill: "forwards" });
+    }
+
+    function advance(from) {
+      if (current !== from || paused) return;
+      show((from + 1) % N);
+    }
+
+    function show(i) {
+      if (i === current) return;
+      var prev = current;
+      var item = MEDIA[i];
+      current = i;
+      clearTimeout(timer);
+
+      load(i);
+      load((i + 1) % N);
+      load((i + 2) % N);
+
+      var el = layers[i];
+      var node = el.firstChild;
+      el.style.zIndex = String(++zTop);
+      el.classList.add("is-active");
+
+      if (item.v) {
+        try { node.currentTime = 0; } catch (e) {}
+        var guard = i;
+        node.onended = function () { advance(guard); };
+        node.onerror = function () { advance(guard); };
+        var p = node.play();
+        if (p && p.catch) p.catch(function () { advance(guard); });
+        timer = setTimeout(function () { advance(guard); }, (item.dur || 12) * 1000 + 1500);
+      } else {
+        ken(node, i);
+        timer = setTimeout(function () { advance(i); }, PHOTO_MS);
+      }
+
+      if (prev > -1) {
+        var pel = layers[prev];
+        var pnode = pel.firstChild;
+        if (pnode.tagName === "VIDEO") {
+          pnode.onended = null;
+          pnode.onerror = null;
+        }
+        setTimeout(function () {
+          pel.classList.remove("is-active");
+          if (pnode.tagName === "VIDEO") pnode.pause();
+        }, 1500);
+      }
+    }
+
+    function pause() {
+      paused = true;
+      clearTimeout(timer);
+      var node = layers[current] && layers[current].firstChild;
+      if (node && node.tagName === "VIDEO") node.pause();
+    }
+
+    function resume() {
+      if (!paused) return;
+      paused = false;
+      var node = layers[current] && layers[current].firstChild;
+      if (node && node.tagName === "VIDEO") {
+        var p = node.play();
+        if (p && p.catch) p.catch(function () {});
+      } else if (current > -1) {
+        clearTimeout(timer);
+        timer = setTimeout(function () { advance(current); }, 2600);
+      }
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) pause(); else resume();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) resume(); else pause();
+        });
+      }, { threshold: 0.06 }).observe(heroEl || box);
+    }
+
+    show(0);
+  })();
 
   /* ---------- mobile menu ---------- */
   var toggle = document.getElementById("navToggle");
