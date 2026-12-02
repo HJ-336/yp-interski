@@ -279,10 +279,10 @@ h4 { font-size: 1rem; letter-spacing: -0.01em; }
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(8, 12, 18, 0.18) 0%, rgba(8, 12, 18, 0.22) 42%, rgba(8, 12, 18, 0.82) 86%, rgba(8, 12, 18, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(8, 12, 18, 0.45) 0%, rgba(8, 12, 18, 0.12) 26%, rgba(8, 12, 18, 0.34) 56%, rgba(8, 12, 18, 0.86) 92%, rgba(8, 12, 18, 0.92) 100%);
 }
 .cat-body { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; padding: 22px; }
-.cat-num { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.62); }
+.cat-num { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.62); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4); }
 .cat-en {
   margin-top: 10px;
   padding-bottom: 10px;
@@ -290,6 +290,7 @@ h4 { font-size: 1rem; letter-spacing: -0.01em; }
   font-weight: 300;
   letter-spacing: 0.3em;
   color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
 }
 .cat-en::after { content: ""; display: block; width: 26px; height: 1px; margin-top: 10px; background: rgba(255, 255, 255, 0.45); }
 .cat-title { margin-top: auto; font-size: 1.32rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.18; }
