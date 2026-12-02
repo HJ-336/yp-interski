@@ -17,7 +17,8 @@
     var box = document.getElementById("heroSlides");
     if (!box) return;
 
-    var PHOTO_MS = 6800;
+    var PHOTO_MS = 3500;
+    var FADE_MS = 900;
     var MEDIA = [
       { s: "p01", pos: "center 55%" },
       { s: "p02", pos: "center 40%" },
@@ -96,7 +97,7 @@
       var frames = i % 2
         ? [{ transform: "scale(1.15) translate3d(1.1%, 0.9%, 0)" }, { transform: "scale(1.03) translate3d(0, 0, 0)" }]
         : [{ transform: "scale(1.03) translate3d(0, 0, 0)" }, { transform: "scale(1.15) translate3d(-1.1%, -0.9%, 0)" }];
-      img._kb = img.animate(frames, { duration: PHOTO_MS + 1600, easing: "linear", fill: "forwards" });
+      img._kb = img.animate(frames, { duration: PHOTO_MS + FADE_MS, easing: "linear", fill: "forwards" });
     }
 
     function advance(from) {
@@ -127,7 +128,7 @@
         node.onerror = function () { advance(guard); };
         var p = node.play();
         if (p && p.catch) p.catch(function () { advance(guard); });
-        timer = setTimeout(function () { advance(guard); }, (item.dur || 12) * 1000 + 1500);
+        timer = setTimeout(function () { advance(guard); }, (item.dur || 12) * 1000 + FADE_MS + 200);
       } else {
         ken(node, i);
         timer = setTimeout(function () { advance(i); }, PHOTO_MS);
@@ -143,7 +144,7 @@
         setTimeout(function () {
           pel.classList.remove("is-active");
           if (pnode.tagName === "VIDEO") pnode.pause();
-        }, 1500);
+        }, FADE_MS + 100);
       }
     }
 
@@ -163,7 +164,7 @@
         if (p && p.catch) p.catch(function () {});
       } else if (current > -1) {
         clearTimeout(timer);
-        timer = setTimeout(function () { advance(current); }, 2600);
+        timer = setTimeout(function () { advance(current); }, 1400);
       }
     }
 
