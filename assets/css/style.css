@@ -849,7 +849,7 @@ table.sched td .dash { color: var(--ink-3); }
   .cat-desc { font-size: 0.72rem; margin-top: 8px; }
   .cat-more { font-size: 0.72rem; margin-top: 12px; }
   .hero-inner { padding-bottom: 40px; }
-  .hero .hero-en { letter-spacing: 0.24em; white-space: normal; }
+  .hero .hero-en { font-size: 0.54rem; letter-spacing: 0.16em; white-space: nowrap; }
   .hero-title { font-size: clamp(1.82rem, 8.4vw, 2.4rem); }
   .hero-tagline { margin-top: 14px; font-size: 1rem; }
   .hero-veil {
