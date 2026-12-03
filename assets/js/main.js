@@ -19,28 +19,43 @@
 
     var PHOTO_MS = 3500;
     var FADE_MS = 900;
+    /* pos의 Y값은 사진마다 인물 위치에 맞춰 개별 조정한 값이다.
+       히어로는 상단 헤더 아래 ~ 하단 지표 위가 실제로 보이는 구간이라,
+       인물 얼굴이 히어로 높이의 40~50%에 오도록 사진별로 맞췄다.
+       (Y값이 클수록 사진 아래쪽이 화면으로 올라온다) */
     var MEDIA = [
-      { s: "p01", pos: "center 55%" },
-      { s: "p02", pos: "center 40%" },
-      { s: "clip01", v: 1, dur: 7.6, pos: "center 45%" },
-      { s: "p03", pos: "center 35%" },
-      { s: "p04", pos: "center 45%" },
-      { s: "p05", pos: "center 30%" },
-      { s: "p06", pos: "center 28%" },
-      { s: "p07", pos: "center 45%" },
-      { s: "p08", pos: "center 30%" },
-      { s: "p09", pos: "center 45%" },
-      { s: "p10", pos: "center 45%" },
-      { s: "p11", pos: "center 32%" },
-      { s: "p12", pos: "center 50%" },
+      { s: "p01", pos: "center 75%" },   /* 단체 정면, 인물이 사진 하단 */
+      { s: "p02", pos: "center 55%" },
+      { s: "clip01", v: 1, dur: 7.6, pos: "center 50%" },
+      { s: "p03", pos: "center 70%" },   /* 아이들·강사가 하단에 크게 */
+      { s: "p04", pos: "center 55%" },
+      { s: "p05", pos: "center 55%" },   /* 다섯 명 얼굴이 사진 중앙 */
+      { s: "p06", pos: "center 30%" },   /* 근접 촬영, 얼굴이 위쪽 */
+      { s: "p07", pos: "center 75%" },
+      { s: "p08", pos: "center 36%" },
+      { s: "p09", pos: "center 55%" },   /* 서 있는 줄이 중앙, 무릎 앉은 줄은 아래 */
+      { s: "p10", pos: "center 85%" },   /* 단체가 사진 맨 아래 */
+      { s: "p11", pos: "center 44%" },
+      { s: "p12", pos: "center 50%" },   /* 파노라마: 세로 크롭 없음 */
       { s: "p13", pos: "center 45%" },
-      { s: "p14", pos: "center 32%" },
-      { s: "clip02", v: 1, dur: 9.1, pos: "center 42%" },
+      { s: "p14", pos: "center 42%" },
+      { s: "clip02", v: 1, dur: 9.1, pos: "center 50%" }, /* 횃불 야간 */
       { s: "p15", pos: "center 30%" },
-      { s: "p16", pos: "center 30%" },
-      { s: "p17", pos: "center 28%" },
-      { s: "p18", pos: "center 28%" }
+      { s: "p16", pos: "center 78%" },   /* 깃발 든 아이들이 사진 하단 */
+      { s: "p17", pos: "center 33%" },
+      { s: "p18", pos: "center 30%" }
     ];
+
+    /* 매번 같은 순서가 아니라 무작위 순서로 재생 (Fisher-Yates) */
+    (function shuffle(list) {
+      for (var i = list.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = list[i];
+        list[i] = list[j];
+        list[j] = t;
+      }
+    })(MEDIA);
+
     var N = MEDIA.length;
     var BASE = "assets/media/hero/";
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -49,6 +64,20 @@
     var zTop = 0;
     var timer = null;
     var paused = false;
+
+    /* 첫 슬라이드가 정해졌으니 그 사진을 뒤쪽 포스터에도 깔아 깜빡임을 없앤다 */
+    var poster = box.parentNode && box.parentNode.querySelector(".hero-poster");
+    if (poster) {
+      var first = MEDIA[0];
+      poster.style.objectPosition = first.pos;
+      if (first.v) {
+        poster.removeAttribute("srcset");
+        poster.src = BASE + first.s + ".jpg";
+      } else {
+        poster.srcset = BASE + first.s + "-m.jpg 900w, " + BASE + first.s + ".jpg 1920w";
+        poster.src = BASE + first.s + ".jpg";
+      }
+    }
 
     MEDIA.forEach(function (item, i) {
       var el = document.createElement("div");
@@ -105,7 +134,7 @@
       show((from + 1) % N);
     }
 
-    function show(i) {
+    function show(i, instant) {
       if (i === current) return;
       var prev = current;
       var item = MEDIA[i];
@@ -119,7 +148,17 @@
       var el = layers[i];
       var node = el.firstChild;
       el.style.zIndex = String(++zTop);
+      if (instant) {
+        /* 첫 장은 페이드 없이 바로 — 포스터에서 자연스럽게 이어지도록 */
+        el.style.transition = "none";
+      }
       el.classList.add("is-active");
+      if (instant) {
+        void el.offsetWidth;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { el.style.transition = ""; });
+        });
+      }
 
       if (item.v) {
         try { node.currentTime = 0; } catch (e) {}
@@ -179,7 +218,7 @@
       }, { threshold: 0.06 }).observe(heroEl || box);
     }
 
-    show(0);
+    show(0, true);
   })();
 
   /* ---------- mobile menu ---------- */
