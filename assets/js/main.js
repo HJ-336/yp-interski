@@ -342,7 +342,7 @@
     if (!el) return;
     var offset = (nav ? nav.offsetHeight : 56) + 16;
     var y = el.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
+    window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "instant" });
   }
 
   function closeDropdowns() {
@@ -375,13 +375,13 @@
       if (samePage) {
         scrollToEl(target, true);
       } else {
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: "instant" });
         requestAnimationFrame(function () {
           requestAnimationFrame(function () { scrollToEl(target, false); });
         });
       }
     } else if (!samePage) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
     if (menu.classList.contains("open")) closeMenu();
     void initial;
