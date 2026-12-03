@@ -851,9 +851,13 @@ table.sched td .dash { color: var(--ink-3); }
 /* ---------- footer ---------- */
 .footer { background: #1d1d1f; color: rgba(255, 255, 255, 0.62); padding: 64px 0 44px; font-size: 0.84rem; }
 .footer .wrap { display: grid; gap: 28px; }
-.footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+.footer-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px 64px; align-items: start; }
+.footer-info { display: grid; gap: 26px; justify-items: start; }
+.footer-info > div { min-width: 0; }
 .footer h4 { color: #fff; font-size: 1rem; margin-bottom: 8px; letter-spacing: -0.01em; }
 .footer p { margin: 0; line-height: 1.7; }
+.footer-contact a { color: #fff; font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; text-decoration: none; }
+.footer-contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
 .footer-links a { color: rgba(255, 255, 255, 0.78); text-decoration: none; font-size: 0.84rem; }
 .footer-links a:hover { color: #fff; }
@@ -878,6 +882,7 @@ table.sched td .dash { color: var(--ink-3); }
   .steps, .steps.four { grid-template-columns: repeat(3, 1fr); row-gap: 24px; }
   .loc { grid-template-columns: 1fr; }
   .contact-wrap { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; }
 }
 
 @media (max-width: 834px) {
@@ -922,6 +927,7 @@ table.sched td .dash { color: var(--ink-3); }
   .rounds { grid-template-columns: repeat(2, 1fr); }
   .video-more { grid-template-columns: 1fr; }
   .video-thumb { flex-basis: 38%; }
+  .footer-top { grid-template-columns: 1fr; gap: 26px; }
 }
 
 @media (max-width: 640px) {
@@ -970,6 +976,7 @@ table.sched td .dash { color: var(--ink-3); }
   .inquiry { padding: 24px 20px; }
   .contact-main .phone { font-size: 1.9rem; }
   .footer { padding: 48px 0 36px; }
+  .footer-links { gap: 14px 20px; }
   .table-hint { display: block; margin: -6px 0 10px; font-size: 0.74rem; color: var(--ink-3); }
   table.sched { font-size: 0.78rem; }
   table.sched th, table.sched td { padding: 10px 8px; }
