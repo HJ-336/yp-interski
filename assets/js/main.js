@@ -382,6 +382,9 @@
       }
     } else if (!samePage) {
       window.scrollTo({ top: 0, behavior: "instant" });
+    } else if (raw && pageEls[raw]) {
+      /* 지금 보고 있는 페이지의 메뉴·로고를 다시 누를 때는 그 페이지 맨 위로 */
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
     if (menu.classList.contains("open")) closeMenu();
     void initial;
