@@ -18,22 +18,41 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
-<noscript><style>.reveal{opacity:1;transform:none}.panel[hidden]{display:block}</style></noscript>
+<link rel="stylesheet" href="assets/css/pages.css">
+<noscript><style>.reveal{opacity:1;transform:none}.page[hidden]{display:block}</style></noscript>
 </head>
 <body>
 
 <!-- ================= NAV ================= -->
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="brand" href="#top" aria-label="모나 용평 인터스키팀 홈">
+    <a class="brand" href="#home" aria-label="모나 용평 인터스키팀 홈">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.5"/><path d="M6 22l6-13 5 8 3-4 6 9z"/></svg>
       <span class="brand-txt"><b><span class="brand-mona">모나</span> 용평 인터스키팀</b><span class="brand-en">MONA YONGPYONG INTERSKI TEAM</span></span>
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="#programs-nav">프로그램</a>
-      <a href="#team">코치진</a>
-      <a href="#team-loc">오시는 길</a>
-      <a href="#contact">문의하기</a>
+      <div class="nav-item" data-group="group">
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="navSubGroup">그룹강습<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-sub" id="navSubGroup">
+          <a href="#adult" data-route="adult">성인시즌강습</a>
+          <a href="#junior" data-route="junior">주니어시즌강습</a>
+        </div>
+      </div>
+      <div class="nav-item" data-group="private">
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="navSubPrivate">개인강습<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-sub" id="navSubPrivate">
+          <a href="#premium" data-route="premium">프리미엄 레슨쿠폰</a>
+        </div>
+      </div>
+      <div class="nav-item" data-group="race">
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="navSubRace">시합 · 특강<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-sub" id="navSubRace">
+          <a href="#race" data-route="race">시합대비반</a>
+          <a href="#race-special" data-route="race-special">시합특강반</a>
+        </div>
+      </div>
+      <a class="nav-link" href="#team" data-route="team">코치진</a>
+      <a class="nav-link" href="#contact" data-route="contact">문의하기</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-light btn-sm" href="tel:01054786554">010-5478-6554</a>
@@ -44,14 +63,15 @@
 </header>
 <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴">
   <ul class="mm-list">
+    <li class="mm-item"><a class="mm-link" href="#home" data-route="home">홈</a></li>
     <li class="mm-item open">
       <button class="mm-parent" type="button" aria-expanded="true" aria-controls="mmSubGroup">
         <span>그룹강습</span>
         <svg class="mm-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="mm-sub" id="mmSubGroup"><div class="mm-sub-inner">
-        <a href="#programs" data-tab-link="adult">성인시즌강습</a>
-        <a href="#programs" data-tab-link="junior">주니어시즌강습</a>
+        <a href="#adult" data-route="adult">성인시즌강습</a>
+        <a href="#junior" data-route="junior">주니어시즌강습</a>
       </div></div>
     </li>
     <li class="mm-item">
@@ -60,7 +80,7 @@
         <svg class="mm-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="mm-sub" id="mmSubPrivate"><div class="mm-sub-inner">
-        <a href="#programs" data-tab-link="premium">프리미엄 레슨쿠폰</a>
+        <a href="#premium" data-route="premium">프리미엄 레슨쿠폰</a>
       </div></div>
     </li>
     <li class="mm-item">
@@ -69,15 +89,15 @@
         <svg class="mm-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="mm-sub" id="mmSubRace"><div class="mm-sub-inner">
-        <a href="#programs" data-tab-link="race">시합대비반</a>
-        <a href="#programs" data-tab-link="race" data-scroll-target="race-special">시합특강반</a>
+        <a href="#race" data-route="race">시합대비반</a>
+        <a href="#race-special" data-route="race-special">시합특강반</a>
       </div></div>
     </li>
-    <li class="mm-item"><a class="mm-link" href="#team">코치진</a></li>
-    <li class="mm-item"><a class="mm-link" href="#contact">문의하기</a></li>
+    <li class="mm-item"><a class="mm-link" href="#team" data-route="team">코치진</a></li>
+    <li class="mm-item"><a class="mm-link" href="#contact" data-route="contact">문의하기</a></li>
   </ul>
   <div class="mm-foot">
-    <a href="#team-loc">오시는 길</a>
+    <a href="#contact" data-route="contact">오시는 길</a>
     <span class="mm-dot" aria-hidden="true">·</span>
     <a href="tel:01054786554">010-5478-6554</a>
   </div>
@@ -85,6 +105,7 @@
 
 <!-- ================= HERO ================= -->
 <main id="top">
+<div class="page" id="page-home" data-page="home">
 <section class="hero" id="hero">
   <div class="hero-bg" aria-hidden="true">
     <img class="hero-poster" src="assets/media/hero/p01-m.jpg" srcset="assets/media/hero/p01-m.jpg 900w, assets/media/hero/p01.jpg 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
@@ -120,7 +141,7 @@
       <p class="lead">성인 | 주니어 | 프리미엄레슨쿠폰 | 시합대비반 원하는 프로그램을 누르면 일정과 요금, 신청 안내로 바로 이어집니다.</p>
     </div>
     <div class="cat-grid reveal">
-      <a class="cat-card" href="#programs" data-tab-link="adult">
+      <a class="cat-card" href="#adult" data-route="adult">
         <img src="assets/media/hero/p07-m.jpg" alt="슬로프에 선 성인 스키어들" loading="lazy" decoding="async">
         <span class="cat-body">
           <span class="cat-num">01</span>
@@ -130,7 +151,7 @@
           <span class="cat-more">일정 · 요금 보기<i>→</i></span>
         </span>
       </a>
-      <a class="cat-card" href="#programs" data-tab-link="junior">
+      <a class="cat-card" href="#junior" data-route="junior">
         <img src="assets/media/hero/p04-m.jpg" alt="주니어 강습 단체 사진" loading="lazy" decoding="async">
         <span class="cat-body">
           <span class="cat-num">02</span>
@@ -140,7 +161,7 @@
           <span class="cat-more">일정 · 요금 보기<i>→</i></span>
         </span>
       </a>
-      <a class="cat-card" href="#programs" data-tab-link="premium">
+      <a class="cat-card" href="#premium" data-route="premium">
         <img src="assets/media/hero/p14-m.jpg" alt="코치와 함께하는 개인 레슨" loading="lazy" decoding="async">
         <span class="cat-body">
           <span class="cat-num">03</span>
@@ -150,7 +171,7 @@
           <span class="cat-more">일정 · 요금 보기<i>→</i></span>
         </span>
       </a>
-      <a class="cat-card" href="#programs" data-tab-link="race">
+      <a class="cat-card" href="#race" data-route="race">
         <img src="assets/media/hero/p05-m.jpg" alt="출발 게이트에 선 주니어 선수들" loading="lazy" decoding="async">
         <span class="cat-body">
           <span class="cat-num">04</span>
@@ -243,29 +264,19 @@
     <p class="media-note">영상 전체 목록은 유튜브 채널 <a href="https://www.youtube.com/@ypinterski" target="_blank" rel="noopener">@ypinterski</a> 에서, 시즌 현장 사진과 릴스는 인스타그램 <a href="https://www.instagram.com/yongpyong_interski_team/" target="_blank" rel="noopener">@yongpyong_interski_team</a> 에서 보실 수 있습니다.</p>
   </div>
 </section>
+</div><!-- /page-home -->
 
-<!-- ================= PROGRAMS ================= -->
-<section class="section soft" id="programs">
+<!-- ================= PAGE : 성인시즌강습 ================= -->
+<div class="page" id="page-adult" data-page="adult" hidden>
+<section class="section page-section" aria-labelledby="adult-title">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">PROGRAM DETAIL</p>
-      <h2>상세안내</h2>
-      <p class="lead">프로그램별 상세 일정과 요금, 준비사항, 신청서안내</p>
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="프로그램 선택">
-      <button class="tab" role="tab" id="tab-adult" aria-controls="panel-adult" aria-selected="true" data-tab="adult">성인시즌강습</button>
-      <button class="tab" role="tab" id="tab-junior" aria-controls="panel-junior" aria-selected="false" data-tab="junior">주니어속성반 | 주니어시즌반</button>
-      <button class="tab" role="tab" id="tab-premium" aria-controls="panel-premium" aria-selected="false" data-tab="premium">프리미엄레슨쿠폰</button>
-      <button class="tab" role="tab" id="tab-race" aria-controls="panel-race" aria-selected="false" data-tab="race">시합대비반 | 풀데이반(+레이싱)</button>
-    </div>
-    <p class="tab-hint">탭을 좌우로 넘겨 프로그램을 선택하세요.</p>
-
-    <!-- ---------- TAB 1 : 성인 ---------- -->
-    <div class="panel" id="panel-adult" role="tabpanel" aria-labelledby="tab-adult" tabindex="0">
+    <nav class="crumbs" aria-label="현재 위치"><a href="#home">홈</a><span class="sep" aria-hidden="true">/</span><a href="#home">프로그램</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">성인시즌강습</span></nav>
+    <div class="panel" id="panel-adult">
       <div class="panel-head">
         <div>
-          <h3>성인시즌강습</h3>
+          <p class="eyebrow">PROGRAM 01 · ADULT</p>
+          <h1 id="adult-title">성인시즌강습</h1>
+          <p>8주 동안 꾸준히 배우는 시즌강습입니다. 기초를 다지는 반부터 중·상급 클래스, 카빙반, 레벨대비반까지 실력별, 목표별로 운영합니다.</p>
           <p>8주 동안 꾸준히 배우는 시즌강습입니다. 기초를 다지는 반부터 중·상급 클래스, 카빙반, 레벨대비반까지 실력별, 목표별로 운영합니다.</p>
         </div>
         <span class="chip">8주 과정 · 12.12 – 2.5</span>
@@ -491,13 +502,35 @@
         </div>
         <a class="btn btn-light" href="https://naver.me/GII2Hb56" target="_blank" rel="noopener">네이버 폼으로 신청하기</a>
       </div>
-    </div>
 
-    <!-- ---------- TAB 2 : 주니어 ---------- -->
-    <div class="panel" id="panel-junior" role="tabpanel" aria-labelledby="tab-junior" tabindex="0" hidden>
+      <nav class="page-nav" aria-label="다른 프로그램">
+        <p class="page-nav-title">다른 프로그램</p>
+        <div class="page-nav-links">
+          <a href="#junior">주니어시즌강습<i aria-hidden="true">→</i></a>
+          <a href="#premium">프리미엄 레슨쿠폰<i aria-hidden="true">→</i></a>
+          <a href="#race">시합대비반 · 풀데이반<i aria-hidden="true">→</i></a>
+          <a href="#race-special">시합특강반<i aria-hidden="true">→</i></a>
+        </div>
+        <div class="page-nav-cta">
+          <a class="btn btn-primary" href="#contact">문의하기</a>
+          <a class="btn btn-light" href="#home">첫 페이지로</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</section>
+</div><!-- /page-adult -->
+
+<!-- ================= PAGE : 주니어시즌강습 ================= -->
+<div class="page" id="page-junior" data-page="junior" hidden>
+<section class="section page-section" aria-labelledby="junior-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="#home">홈</a><span class="sep" aria-hidden="true">/</span><a href="#home">프로그램</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">주니어시즌강습</span></nav>
+    <div class="panel" id="panel-junior">
       <div class="panel-head">
         <div>
-          <h3>주니어속성반 | 시즌반</h3>
+          <p class="eyebrow">PROGRAM 02 · JUNIOR</p>
+          <h1 id="junior-title">주니어속성반 | 시즌반</h1>
           <p>7세부터 16세 유소년을 위한 1:3 소수정예 그룹수업입니다. 아이의 현재 실력과 목표에 맞춰 반배정 후 인터스키 기술을 체계적으로 익힙니다.</p>
         </div>
       </div>
@@ -647,19 +680,41 @@
         </div>
         <a class="btn btn-light" href="https://naver.me/FM9gDhIL" target="_blank" rel="noopener">네이버 폼으로 신청하기</a>
       </div>
-    </div>
 
-    <!-- ---------- TAB 3 : 시합대비·풀데이 ---------- -->
-    <div class="panel" id="panel-race" role="tabpanel" aria-labelledby="tab-race" tabindex="0" hidden>
+      <nav class="page-nav" aria-label="다른 프로그램">
+        <p class="page-nav-title">다른 프로그램</p>
+        <div class="page-nav-links">
+          <a href="#adult">성인시즌강습<i aria-hidden="true">→</i></a>
+          <a href="#premium">프리미엄 레슨쿠폰<i aria-hidden="true">→</i></a>
+          <a href="#race">시합대비반 · 풀데이반<i aria-hidden="true">→</i></a>
+          <a href="#race-special">시합특강반<i aria-hidden="true">→</i></a>
+        </div>
+        <div class="page-nav-cta">
+          <a class="btn btn-primary" href="#contact">문의하기</a>
+          <a class="btn btn-light" href="#home">첫 페이지로</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</section>
+</div><!-- /page-junior -->
+
+<!-- ================= PAGE : 시합대비반 ================= -->
+<div class="page" id="page-race" data-page="race" hidden>
+<section class="section page-section" aria-labelledby="race-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="#home">홈</a><span class="sep" aria-hidden="true">/</span><a href="#home">프로그램</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">시합대비반</span></nav>
+    <div class="panel" id="panel-race">
       <div class="panel-head">
         <div>
-          <h3>주니어 시합대비 · 풀데이</h3>
+          <p class="eyebrow">PROGRAM 04 · RACE</p>
+          <h1 id="race-title">주니어 시합대비 · 풀데이</h1>
           <p>인터스키 × 레이싱 × 모글. 게이트 훈련과 대회 준비를 함께하는 주니어 심화 프로그램입니다.</p>
         </div>
         <span class="chip">인터 + 레이싱</span>
       </div>
 
-      <div class="card-grid three">
+      <div class="card-grid">
         <article class="card prog-card">
           <div class="prog-top">
             <h4>주니어 풀데이</h4>
@@ -691,22 +746,8 @@
           </ul>
           <p class="card-note">인터스키대회를 준비하는 주니어를 위한 전문 클래스입니다. 대회에 필요한 종목별 완성과 시합 슬로프 활주, 다양한 설면 적응력을 높여 실전 감각을 체계적으로 훈련합니다.</p>
         </article>
-
-        <article class="card prog-card" id="race-special">
-          <div class="prog-top">
-            <h4>시합특강반</h4>
-            <span class="chip soon">COMING SOON</span>
-          </div>
-          <ul class="spec">
-            <li><span class="k">요일</span><span class="v">화 · 수 · 목 · 금</span></li>
-            <li><span class="k">기간</span><span class="v">1월 중순 –</span></li>
-            <li><span class="k">시간</span><span class="v">09:00 – 12:00</span></li>
-            <li><span class="k">신청</span><span class="v">1일 단위 신청 가능</span></li>
-            <li><span class="k">수강료</span><span class="v price">1일 20만원</span></li>
-          </ul>
-          <p class="card-note">기술선수권대회 출전을 준비하는 주니어를 위한 훈련 클래스입니다. 주니어 기선전 3주 전 개강하며, 그룹수업으로 진행되고 일정에 맞게 1일 단위로 신청할 수 있습니다.</p>
-        </article>
       </div>
+      <p class="cross-link">시합특강반(1일 단위 신청) 안내는 <a href="#race-special">시합특강반 페이지</a>에서 확인하실 수 있습니다.</p>
 
       <div class="table-block">
         <div class="table-title"><h4>주니어 풀데이 차수별 일정</h4><span>화–금 연속 4일 · 09:00–12:00 / 13:30–15:30</span></div>
@@ -770,13 +811,85 @@
         </div>
         <a class="btn btn-light" href="https://naver.me/GYD9niFT" target="_blank" rel="noopener">네이버 폼으로 신청하기</a>
       </div>
-    </div>
 
-    <!-- ---------- TAB 4 : 프리미엄 ---------- -->
-    <div class="panel" id="panel-premium" role="tabpanel" aria-labelledby="tab-premium" tabindex="0" hidden>
+      <nav class="page-nav" aria-label="다른 프로그램">
+        <p class="page-nav-title">다른 프로그램</p>
+        <div class="page-nav-links">
+          <a href="#adult">성인시즌강습<i aria-hidden="true">→</i></a>
+          <a href="#junior">주니어시즌강습<i aria-hidden="true">→</i></a>
+          <a href="#premium">프리미엄 레슨쿠폰<i aria-hidden="true">→</i></a>
+          <a href="#race-special">시합특강반<i aria-hidden="true">→</i></a>
+        </div>
+        <div class="page-nav-cta">
+          <a class="btn btn-primary" href="#contact">문의하기</a>
+          <a class="btn btn-light" href="#home">첫 페이지로</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</section>
+</div><!-- /page-race -->
+
+<!-- ================= PAGE : 시합특강반 ================= -->
+<div class="page" id="page-race-special" data-page="race-special" hidden>
+<section class="section page-section" aria-labelledby="race-special-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="#home">홈</a><span class="sep" aria-hidden="true">/</span><a href="#home">프로그램</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">시합특강반</span></nav>
+    <div class="panel">
       <div class="panel-head">
         <div>
-          <h3>프리미엄 레슨쿠폰</h3>
+          <p class="eyebrow">RACE SPECIAL</p>
+          <h1 id="race-special-title">시합특강반</h1>
+          <p>기술선수권대회 출전을 준비하는 주니어를 위한 1일 단위 특강 클래스입니다.</p>
+        </div>
+        <span class="chip soon">COMING SOON</span>
+      </div>
+
+      <div class="card-grid single">
+        <article class="card prog-card" id="race-special-card">
+          <div class="prog-top">
+            <h4>시합특강반</h4>
+            <span class="chip soon">COMING SOON</span>
+          </div>
+          <ul class="spec">
+            <li><span class="k">요일</span><span class="v">화 · 수 · 목 · 금</span></li>
+            <li><span class="k">기간</span><span class="v">1월 중순 –</span></li>
+            <li><span class="k">시간</span><span class="v">09:00 – 12:00</span></li>
+            <li><span class="k">신청</span><span class="v">1일 단위 신청 가능</span></li>
+            <li><span class="k">수강료</span><span class="v price">1일 20만원</span></li>
+          </ul>
+          <p class="card-note">기술선수권대회 출전을 준비하는 주니어를 위한 훈련 클래스입니다. 주니어 기선전 3주 전 개강하며, 그룹수업으로 진행되고 일정에 맞게 1일 단위로 신청할 수 있습니다.</p>
+        </article>
+      </div>
+
+      <nav class="page-nav" aria-label="다른 프로그램">
+        <p class="page-nav-title">다른 프로그램</p>
+        <div class="page-nav-links">
+          <a href="#adult">성인시즌강습<i aria-hidden="true">→</i></a>
+          <a href="#junior">주니어시즌강습<i aria-hidden="true">→</i></a>
+          <a href="#premium">프리미엄 레슨쿠폰<i aria-hidden="true">→</i></a>
+          <a href="#race">시합대비반 · 풀데이반<i aria-hidden="true">→</i></a>
+        </div>
+        <div class="page-nav-cta">
+          <a class="btn btn-primary" href="#contact">문의하기</a>
+          <a class="btn btn-light" href="#home">첫 페이지로</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</section>
+</div><!-- /page-race-special -->
+
+<!-- ================= PAGE : 프리미엄 레슨쿠폰 ================= -->
+<div class="page" id="page-premium" data-page="premium" hidden>
+<section class="section page-section" aria-labelledby="premium-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="#home">홈</a><span class="sep" aria-hidden="true">/</span><a href="#home">개인강습</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">프리미엄 레슨쿠폰</span></nav>
+    <div class="panel" id="panel-premium">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">PROGRAM 03 · PREMIUM</p>
+          <h1 id="premium-title">프리미엄 레슨쿠폰</h1>
           <p>내 일정에 맞춰, 필요한 만큼, 조금 더 세심하게. 1:1 맞춤 레슨을 예약제로 받는 쿠폰제 레슨입니다. 성인과 주니어 모두 신청할 수 있습니다.</p>
         </div>
         <span class="chip">1:1 · 예약제</span>
@@ -841,20 +954,33 @@
         </div>
         <a class="btn btn-light" href="https://naver.me/G6Rt4sRM" target="_blank" rel="noopener">네이버 폼으로 신청하기</a>
       </div>
+
+      <nav class="page-nav" aria-label="다른 프로그램">
+        <p class="page-nav-title">다른 프로그램</p>
+        <div class="page-nav-links">
+          <a href="#adult">성인시즌강습<i aria-hidden="true">→</i></a>
+          <a href="#junior">주니어시즌강습<i aria-hidden="true">→</i></a>
+          <a href="#race">시합대비반 · 풀데이반<i aria-hidden="true">→</i></a>
+          <a href="#race-special">시합특강반<i aria-hidden="true">→</i></a>
+        </div>
+        <div class="page-nav-cta">
+          <a class="btn btn-primary" href="#contact">문의하기</a>
+          <a class="btn btn-light" href="#home">첫 페이지로</a>
+        </div>
+      </nav>
     </div>
-
-
-
   </div>
 </section>
+</div><!-- /page-premium -->
 
-
-<!-- ================= COACHES · LOCATION ================= -->
-<section class="section soft" id="team">
+<!-- ================= PAGE : 코치진 ================= -->
+<div class="page" id="page-team" data-page="team" hidden>
+<section class="section page-section" aria-labelledby="team-title">
   <div class="wrap">
+      <nav class="crumbs" aria-label="현재 위치"><a href="#home">홈</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">코치진</span></nav>
       <div class="section-head reveal">
-        <p class="eyebrow">COACHES · 오시는 길</p>
-        <h2>코치진</h2>
+        <p class="eyebrow">COACHES</p>
+        <h1 id="team-title">코치진</h1>
         <p class="lead">최고의 스키경험은 최고의 강사진에서 시작합니다. 대표감독 이미향, KSIA데몬스트레이터, 레벨3, 레벨2 지도자 등 공인된 코치진이 지도합니다.</p>
       </div>
 
@@ -987,29 +1113,24 @@
         담당 코치는 반 배정과 시합 출전 등 운영 일정에 따라 일부 변경될 수 있습니다.
       </div>
 
-      <div class="loc" id="team-loc">
-        <figure class="loc-figure">
-          <img src="assets/img/yellow_aerial.jpg" alt="옐로우 리프트 탑승장과 스키스쿨 컨테이너 주변 위성 사진" loading="lazy">
-        </figure>
-        <div class="loc-body">
-          <h4>오시는 길 [집합장소]</h4>
-          <p>강습 집합장소는 <b>옐로우 리프트 탑승장 옆 스키스쿨 컨테이너앞</b> 입니다.</p>
-          <div class="kv">
-            <div><b>집합 장소</b><span>옐로우 리프트 탑승장 옆 스키스쿨 컨테이너</span></div>
-            <div><b>위치</b><span>모나용평 스키장 (강원도 평창군 대관령면)</span></div>
-            <div><b>문의</b><span><a href="tel:01054786554">010-5478-6554</a> (이미향 감독)</span></div>
-          </div>
+      <nav class="page-nav" aria-label="바로가기">
+        <div class="page-nav-cta">
+          <a class="btn btn-primary" href="#contact">문의하기</a>
+          <a class="btn btn-light" href="#home">첫 페이지로</a>
         </div>
-      </div>
+      </nav>
   </div>
 </section>
+</div><!-- /page-team -->
 
-<!-- ================= CONTACT ================= -->
-<section class="section" id="contact">
+<!-- ================= PAGE : 문의하기 · 오시는 길 ================= -->
+<div class="page" id="page-contact" data-page="contact" hidden>
+<section class="section page-section" aria-labelledby="contact-title">
   <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="#home">홈</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">문의하기</span></nav>
     <div class="section-head reveal">
       <p class="eyebrow">CONTACT</p>
-      <h2>문의하기</h2>
+      <h1 id="contact-title">문의하기</h1>
       <p class="lead">프로그램 선택이 어렵다면 실력과 일정을 알려 주세요. 확인 후 안내드립니다.</p>
     </div>
 
@@ -1084,11 +1205,44 @@
           <button class="btn btn-light" type="button" id="btnSms">문자앱 열기</button>
         </div>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        <p class="form-honest">※ 이 페이지는 신청을 자동으로 접수하지 않습니다. 문구를 복사해 문자로 보내시거나 문자앱에서 전송해 주세요. 네이버 폼 신청은 각 프로그램 탭의 신청서 버튼을 이용해 주세요.</p>
+        <p class="form-honest">※ 이 페이지는 신청을 자동으로 접수하지 않습니다. 문구를 복사해 문자로 보내시거나 문자앱에서 전송해 주세요. 네이버 폼 신청은 각 프로그램 페이지의 신청서 버튼을 이용해 주세요.</p>
       </form>
     </div>
+
+    <div class="loc-block">
+      <div class="loc" id="contact-loc">
+        <figure class="loc-figure">
+          <img src="assets/img/yellow_aerial.jpg" alt="옐로우 리프트 탑승장과 스키스쿨 컨테이너 주변 위성 사진" loading="lazy">
+        </figure>
+        <div class="loc-body">
+          <h4>오시는 길 [집합장소]</h4>
+          <p>강습 집합장소는 <b>옐로우 리프트 탑승장 옆 스키스쿨 컨테이너앞</b> 입니다.</p>
+          <div class="kv">
+            <div><b>집합 장소</b><span>옐로우 리프트 탑승장 옆 스키스쿨 컨테이너</span></div>
+            <div><b>위치</b><span>모나용평 스키장 (강원도 평창군 대관령면)</span></div>
+            <div><b>문의</b><span><a href="tel:01054786554">010-5478-6554</a> (이미향 감독)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="page-nav" aria-label="다른 페이지">
+      <p class="page-nav-title">프로그램 안내</p>
+      <div class="page-nav-links">
+        <a href="#adult">성인시즌강습<i aria-hidden="true">→</i></a>
+        <a href="#junior">주니어시즌강습<i aria-hidden="true">→</i></a>
+        <a href="#premium">프리미엄 레슨쿠폰<i aria-hidden="true">→</i></a>
+        <a href="#race">시합대비반 · 풀데이반<i aria-hidden="true">→</i></a>
+        <a href="#race-special">시합특강반<i aria-hidden="true">→</i></a>
+        <a href="#team">코치진<i aria-hidden="true">→</i></a>
+      </div>
+      <div class="page-nav-cta">
+        <a class="btn btn-light" href="#home">첫 페이지로</a>
+      </div>
+    </nav>
   </div>
 </section>
+</div><!-- /page-contact -->
 </main>
 
 <!-- ================= FOOTER ================= -->
@@ -1113,6 +1267,17 @@
         </div>
       </div>
     </div>
+    <nav class="footer-nav" aria-label="사이트 메뉴">
+      <a href="#home">홈</a>
+      <a href="#adult">성인시즌강습</a>
+      <a href="#junior">주니어시즌강습</a>
+      <a href="#premium">프리미엄 레슨쿠폰</a>
+      <a href="#race">시합대비반 · 풀데이반</a>
+      <a href="#race-special">시합특강반</a>
+      <a href="#team">코치진</a>
+      <a href="#contact-loc">오시는 길</a>
+      <a href="#contact">문의하기</a>
+    </nav>
     <div class="footer-legal">
       2026–27 시즌강습 안내 페이지입니다. 상기 일정은 담당코치의 시합출전 등 운영 일정과 기상·슬로프 상황에 따라 변경될 수 있습니다.
       <br>© 2026–27 용평인터스키팀. All rights reserved.

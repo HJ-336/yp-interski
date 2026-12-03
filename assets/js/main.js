@@ -5,8 +5,9 @@
   /* ---------- nav : glass over hero, solid after ---------- */
   var nav = document.getElementById("nav");
   var heroEl = document.getElementById("hero");
+  var activePage = "home";
   function onScroll() {
-    var solid = heroEl ? heroEl.getBoundingClientRect().bottom < 88 : window.scrollY > 80;
+    var solid = activePage !== "home" || (heroEl ? heroEl.getBoundingClientRect().bottom < 88 : window.scrollY > 80);
     nav.classList.toggle("is-solid", solid);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -272,82 +273,144 @@
     closeMenu();
   });
 
-  /* ---------- tabs ---------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  var panels = {};
+  /* ---------- page router (hash) ---------- */
+  var PAGES = {
+    home: "용평인터스키팀 | 2026–27 시즌강습 안내",
+    adult: "성인시즌강습 | 용평인터스키팀",
+    junior: "주니어시즌강습 | 용평인터스키팀",
+    premium: "프리미엄 레슨쿠폰 | 용평인터스키팀",
+    race: "시합대비반 · 풀데이반 | 용평인터스키팀",
+    "race-special": "시합특강반 | 용평인터스키팀",
+    team: "코치진 | 용평인터스키팀",
+    contact: "문의하기 · 오시는 길 | 용평인터스키팀"
+  };
+  var pageEls = {};
+  Array.prototype.slice.call(document.querySelectorAll(".page[data-page]")).forEach(function (p) {
+    pageEls[p.dataset.page] = p;
+  });
+  /* 예전 원페이지 주소로 들어온 링크를 새 페이지로 연결 */
+  var LEGACY = {
+    top: "home", hero: "home", programs: "home", "programs-nav": "home", media: "home",
+    "programs-adult": "adult", "programs-junior": "junior",
+    "programs-premium": "premium", "programs-race": "race",
+    "team-loc": "contact"
+  };
+  var currentPage = null;
 
-  tabs.forEach(function (tab) {
-    panels[tab.dataset.tab] = document.getElementById("panel-" + tab.dataset.tab);
-    tab.addEventListener("click", function () { selectTab(tab.dataset.tab, false); });
-    tab.addEventListener("keydown", function (e) {
-      var i = tabs.indexOf(tab);
-      var next = null;
-      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
-      if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (next) {
-        e.preventDefault();
-        next.focus();
-        selectTab(next.dataset.tab, false);
+  function pageOf(el) {
+    while (el && el.nodeType === 1) {
+      if (el.dataset && el.dataset.page) return el.dataset.page;
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  function setActive(name) {
+    Array.prototype.slice.call(document.querySelectorAll("[data-route]")).forEach(function (a) {
+      if (a.getAttribute("data-route") === name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    Array.prototype.slice.call(document.querySelectorAll(".nav-item[data-group]")).forEach(function (item) {
+      item.classList.toggle("is-active", !!item.querySelector('[data-route="' + name + '"]'));
+    });
+  }
+
+  function showPage(name) {
+    if (!pageEls[name]) name = "home";
+    if (currentPage === name) return;
+    Object.keys(pageEls).forEach(function (k) {
+      var p = pageEls[k];
+      var on = k === name;
+      p.hidden = !on;
+      p.classList.remove("is-entering");
+      if (on) {
+        void p.offsetWidth;
+        p.classList.add("is-entering");
+        Array.prototype.slice.call(p.querySelectorAll(".reveal")).forEach(function (el) { el.classList.add("in"); });
       }
     });
-  });
+    currentPage = name;
+    activePage = name;
+    document.title = PAGES[name] || PAGES.home;
+    document.body.setAttribute("data-page", name);
+    setActive(name);
+    if (nav) nav.classList.toggle("is-solid", name !== "home");
+    closeDropdowns();
+  }
 
-  function scrollToSection(el) {
+  function scrollToEl(el, smooth) {
     if (!el) return;
     var offset = (nav ? nav.offsetHeight : 56) + 16;
     var y = el.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
   }
 
-  function selectTab(name, scrollTo) {
-    if (!panels[name]) return;
-    tabs.forEach(function (t) {
-      var on = t.dataset.tab === name;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-      if (on) {
-        var tabsBox = t.parentElement;
-        var left = t.offsetLeft - tabsBox.clientWidth / 2 + t.clientWidth / 2;
-        tabsBox.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-      }
+  function closeDropdowns() {
+    Array.prototype.slice.call(document.querySelectorAll(".nav-item.open")).forEach(function (item) {
+      item.classList.remove("open");
+      var btn = item.querySelector(".nav-link");
+      if (btn) btn.setAttribute("aria-expanded", "false");
     });
-    Object.keys(panels).forEach(function (k) {
-      var p = panels[k];
-      if (k === name) {
-        p.hidden = false;
-        p.classList.remove("is-entering");
-        void p.offsetWidth;
-        p.classList.add("is-entering");
-      } else {
-        p.hidden = true;
-        p.classList.remove("is-entering");
+  }
+
+  function route(hash, initial) {
+    var raw = String(hash || "").replace(/^#/, "");
+    var name = "home";
+    var target = null;
+    if (pageEls[raw]) {
+      name = raw;
+    } else if (LEGACY[raw]) {
+      name = LEGACY[raw];
+      if (raw === "team-loc") target = document.getElementById("contact-loc");
+    } else if (raw) {
+      var el = document.getElementById(raw);
+      if (el) {
+        name = pageOf(el) || "home";
+        target = el;
       }
-    });
-    if (history.replaceState) history.replaceState(null, "", "#programs-" + name);
-    if (scrollTo) {
-      scrollToSection(document.getElementById("programs"));
     }
-  }
-
-  /* deep link : #programs-junior or elements with data-tab-link */
-  var initial = (location.hash || "").replace("#programs-", "");
-  if (initial && panels[initial]) selectTab(initial, false);
-  tabs.forEach(function (t) { if (t.getAttribute("aria-selected") !== "true") t.tabIndex = -1; });
-
-  document.querySelectorAll("[data-tab-link]").forEach(function (el) {
-    el.addEventListener("click", function (e) {
-      e.preventDefault();
-      var subId = el.getAttribute("data-scroll-target");
-      selectTab(el.dataset.tabLink, !subId);
-      if (subId) {
-        /* 탭 패널이 열린 뒤 그 안의 세부 카드로 이동 */
-        var target = document.getElementById(subId);
+    var samePage = currentPage === name;
+    showPage(name);
+    if (target) {
+      if (samePage) {
+        scrollToEl(target, true);
+      } else {
+        window.scrollTo(0, 0);
         requestAnimationFrame(function () {
-          requestAnimationFrame(function () { scrollToSection(target); });
+          requestAnimationFrame(function () { scrollToEl(target, false); });
         });
       }
+    } else if (!samePage) {
+      window.scrollTo(0, 0);
+    }
+    if (menu.classList.contains("open")) closeMenu();
+    void initial;
+  }
+
+  window.addEventListener("hashchange", function () { route(location.hash, false); });
+
+  /* PC 상단 드롭다운 — 클릭·키보드로도 열고 닫기 */
+  Array.prototype.slice.call(document.querySelectorAll(".nav-item[data-group]")).forEach(function (item) {
+    var btn = item.querySelector(".nav-link");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var open = !item.classList.contains("open");
+      closeDropdowns();
+      item.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
   });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".nav-item")) return;
+    closeDropdowns();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeDropdowns();
+  });
+
+  /* 첫 진입 : 주소의 해시에 맞는 페이지만 표시 */
+  route(location.hash, true);
 
   /* ---------- toast ---------- */
   var toast = document.getElementById("toast");
