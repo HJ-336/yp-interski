@@ -226,19 +226,44 @@
   var menu = document.getElementById("mobileMenu");
   function closeMenu() {
     menu.classList.remove("open");
+    document.body.classList.remove("menu-open");
+    toggle.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "메뉴 닫기" === toggle.getAttribute("aria-label") ? "메뉴 열기" : "메뉴 열기");
+    toggle.setAttribute("aria-label", "메뉴 열기");
   }
   toggle.addEventListener("click", function () {
-    var open = menu.classList.toggle("open");
+    var open = !menu.classList.contains("open");
+    menu.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    toggle.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
   });
+
+  /* 하위 메뉴 아코디언 — 한 번에 한 그룹만 펼침 */
+  var mmParents = Array.prototype.slice.call(menu.querySelectorAll(".mm-parent"));
+  mmParents.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.parentElement;
+      var willOpen = !item.classList.contains("open");
+      mmParents.forEach(function (other) {
+        if (other === btn) return;
+        other.parentElement.classList.remove("open");
+        other.setAttribute("aria-expanded", "false");
+      });
+      item.classList.toggle("open", willOpen);
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+  });
+
   menu.querySelectorAll("a").forEach(function (a) {
     a.addEventListener("click", function () { closeMenu(); });
   });
   window.addEventListener("resize", function () {
     if (window.innerWidth > 834) closeMenu();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu.classList.contains("open")) closeMenu();
   });
 
   /* ---------- tabs ---------- */
@@ -260,6 +285,13 @@
       }
     });
   });
+
+  function scrollToSection(el) {
+    if (!el) return;
+    var offset = (nav ? nav.offsetHeight : 56) + 16;
+    var y = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
 
   function selectTab(name, scrollTo) {
     if (!panels[name]) return;
@@ -287,9 +319,7 @@
     });
     if (history.replaceState) history.replaceState(null, "", "#programs-" + name);
     if (scrollTo) {
-      var target = document.getElementById("programs");
-      var y = target.getBoundingClientRect().top + window.scrollY - 72;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      scrollToSection(document.getElementById("programs"));
     }
   }
 
@@ -301,7 +331,15 @@
   document.querySelectorAll("[data-tab-link]").forEach(function (el) {
     el.addEventListener("click", function (e) {
       e.preventDefault();
-      selectTab(el.dataset.tabLink, true);
+      var subId = el.getAttribute("data-scroll-target");
+      selectTab(el.dataset.tabLink, !subId);
+      if (subId) {
+        /* 탭 패널이 열린 뒤 그 안의 세부 카드로 이동 */
+        var target = document.getElementById(subId);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { scrollToSection(target); });
+        });
+      }
     });
   });
 
