@@ -38,6 +38,23 @@
   object-fit: cover;
   object-position: center 45%;
 }
+
+/* 사진마다 인물 머리가 잘리지 않게 잡은 크롭 위치 (2026-12-03 사진 교체)
+   배너 높이가 화면 폭에 따라 달라져서 같은 비율값이라도 보이는 구간이 달라진다.
+   넓은 PC / 일반 PC / 태블릿·모바일 세 구간으로 나눠 눈금을 맞췄다. */
+.page-hero-img.ph-adult { object-position: center 50%; }
+.page-hero-img.ph-junior { object-position: center 52%; }
+.page-hero-img.ph-team { object-position: center 28%; }
+@media (max-width: 1599px) {
+  .page-hero-img.ph-adult { object-position: center 62%; }
+  .page-hero-img.ph-junior { object-position: center 62%; }
+  .page-hero-img.ph-team { object-position: center 32%; }
+}
+@media (max-width: 1199px) {
+  .page-hero-img.ph-adult { object-position: center 55%; }
+  .page-hero-img.ph-junior { object-position: center 55%; }
+  .page-hero-img.ph-team { object-position: center 38%; }
+}
 .page-hero-veil {
   position: absolute;
   inset: 0;
