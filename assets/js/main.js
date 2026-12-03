@@ -265,6 +265,12 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && menu.classList.contains("open")) closeMenu();
   });
+  /* 메뉴 바깥을 누르면 닫기 */
+  document.addEventListener("click", function (e) {
+    if (!menu.classList.contains("open")) return;
+    if (menu.contains(e.target) || toggle.contains(e.target)) return;
+    closeMenu();
+  });
 
   /* ---------- tabs ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
