@@ -529,6 +529,48 @@
     form.addEventListener("submit", function (e) { e.preventDefault(); });
   }
 
+  /* ---------- 코치 프로필 사진 크게 보기 ---------- */
+  (function coachPhoto() {
+    var lb = document.getElementById("coachLightbox");
+    if (!lb) return;
+    var lbImg = document.getElementById("coachLightboxImg");
+    var lbCap = document.getElementById("coachLightboxCaption");
+    var lastFocus = null;
+
+    function open(btn) {
+      var src = btn.getAttribute("data-photo");
+      if (!src) return;
+      var thumb = btn.querySelector("img");
+      lastFocus = btn;
+      lbImg.src = src;
+      if (thumb) lbImg.alt = thumb.alt;
+      lbCap.textContent = btn.getAttribute("data-photo-caption") || "";
+      lb.hidden = false;
+      document.body.classList.add("is-locked");
+      var closeBtn = lb.querySelector(".lightbox-close");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function close() {
+      lb.hidden = true;
+      document.body.classList.remove("is-locked");
+      if (lastFocus) lastFocus.focus();
+      lastFocus = null;
+    }
+
+    Array.prototype.slice.call(document.querySelectorAll("[data-photo]")).forEach(function (btn) {
+      btn.addEventListener("click", function () { open(btn); });
+    });
+
+    lb.addEventListener("click", function (e) {
+      if (e.target.hasAttribute && e.target.hasAttribute("data-lightbox-close")) close();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !lb.hidden) close();
+    });
+  })();
+
   /* ---------- reveal on scroll ---------- */
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
