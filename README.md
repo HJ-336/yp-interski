@@ -30,6 +30,11 @@
 │   │   ├── p01~p18.jpg            # 사진 18장 (긴 변 1920px, JPEG q82) / p01~p18-m.jpg = 모바일용 900px
 │   │   ├── clip01.mp4 / .jpg      # 낮 단체 촬영 영상 7.5초, 1280×720, 무음 · 포스터
 │   │   └── clip02.mp4 / .jpg      # 야간 횃불 퍼레이드 영상 9초, 720×1280(세로), 무음 · 포스터
+│   ├── media/banner/              # 서브 페이지 상단 배너 사진 (2026-12-03 추가)
+│   │   ├── adult.jpg / adult-m.jpg    # 성인시즌강습 (PC 1920px 원본 비율 / 모바일·태블릿 900px 인물 크롭)
+│   │   ├── junior.jpg / junior-m.jpg  # 주니어시즌강습
+│   │   ├── team.jpg / team-m.jpg      # 코치진
+│   │   └── card-adult.jpg / card-junior.jpg  # 첫 페이지 4분할 카드 01·02 썸네일 (3:4, 720×960)
 │   └── img/
 │       ├── hero_slope.jpg         # og:image · 히어로 첫 배경 대체용 (항공사진)
 │       ├── team_group.jpg         # 팀 단체사진 (카페 성인 시즌강습 공지 이미지 원본)
@@ -66,21 +71,25 @@
 
 서브 페이지 7개 모두 상단 고정 헤더 바로 아래부터 본문 카드 전까지가 **풀블리드(화면 좌우 100%) 사진 배너**입니다. 사진 위에 다크 그라데이션 오버레이를 얹고 브레드크럼·eyebrow·제목·설명·배지를 흰색 글자로 올렸습니다(PC 높이 380px, 834px 이하 320px, 640px 이하 286px).
 
-| 페이지 | 사진 | `object-position` | 고른 이유 |
+| 페이지 | 사진 | `object-position` (넓은 PC / 일반 PC / 태블릿·모바일) | 고른 이유 |
 | --- | --- | --- | --- |
-| `#adult` 성인시즌강습 | `assets/media/hero/p07` | `center 65%` | 슬로프에 선 성인 스키어 7명 전신 |
-| `#junior` 주니어시즌강습 | `assets/media/hero/p04` | `center 61%` | 주니어 단체사진 |
+| `#adult` 성인시즌강습 | `assets/media/banner/adult` | `50%` / `62%` / `22%` | 슬로프에서 찍은 성인 시즌강습 단체사진(전원 얼굴) |
+| `#junior` 주니어시즌강습 | `assets/media/banner/junior` | `55%` / `62%` / `22%` | 용평 스키스쿨 깃발 앞 주니어 단체사진 |
 | `#premium` 프리미엄 레슨쿠폰 | `assets/media/hero/p14` | `center 54%` | 코치의 1:1 레슨 현장 |
 | `#race` 시합대비반 | `assets/media/hero/p05` | `center 45%` | 출발 게이트의 주니어 선수 5명 |
 | `#race-special` 시합특강반 | `assets/media/hero/p13` | `center 42%` | 기술선수권대회 시상대 |
-| `#team` 코치진 | `assets/img/team_group.jpg` | `center 44%` | 코치진 단체사진 |
+| `#team` 코치진 | `assets/media/banner/team` | `28%` / `32%` / `22%` | 슬로프 앞 코치진 7명 단체사진 |
 | `#contact` 문의하기 | `assets/img/hero_slope.jpg` | `center 46%` | 모나용평 슬로프 항공 전경 |
+
+- `#adult`·`#junior`·`#team`은 `<picture>`로 화면 폭 1199px 이하에서 `-m.jpg`(인물이 크게 보이는 크롭)를 씁니다. 나머지 페이지는 아직 `<img>` 한 장입니다.
+- 배너 사진의 `object-position`은 `assets/css/pages.css`의 `.page-hero-img.ph-adult`·`.ph-junior`·`.ph-team`에 있습니다(넓은 PC ≥1600px / 일반 PC 1200~1599px / 태블릿·모바일 ≤1199px 세 구간). 배너 높이가 화면 폭에 따라 달라져서 같은 값이라도 보이는 구간이 달라지므로 구간을 나눠 잡았습니다.
 
 ### 배너 사진을 바꿀 때
 
-1. `index.html`에서 해당 페이지의 `<header class="page-hero">` 안 `<img class="page-hero-img">`의 `src`·`srcset`(모바일용 `-m.jpg`)을 바꿉니다.
-2. `style="object-position:center NN%"`의 세로 값을 조절해 인물 얼굴이 잘리지 않게 맞춥니다(값이 클수록 사진 아래쪽이 보입니다). 사진마다 보여야 하는 높이 비율이 달라 페이지별로 따로 잡혀 있습니다.
-3. 오버레이 농도는 `assets/css/pages.css`의 `.page-hero-veil`, 높이는 `.page-hero`의 `min-height`에서 조정합니다.
+1. 사진은 PC용 `adult.jpg`(긴 변 1920px, JPEG q80)·모바일용 `adult-m.jpg`(가로 900px, 인물 중심 크롭) 두 장을 `assets/media/banner/`에 같은 이름으로 덮어씁니다.
+2. `index.html`의 해당 페이지 `<header class="page-hero">` 안에서 `<source srcset>`(모바일용)과 `<img src>`(PC용) 경로가 새 파일명이라면 함께 바꿉니다.
+3. 인물 얼굴·모자가 잘리면 `index.html`의 `style="object-position:…"` 대신 `assets/css/pages.css`의 `.ph-…` 값을 조절합니다(값이 클수록 사진 아래쪽이 보입니다). 화면 폭 세 구간이 따로 있으니 PC(1920px)·PC(1440px)·모바일(390px)을 각각 확인합니다.
+4. 오버레이 농도는 `assets/css/pages.css`의 `.page-hero-veil`, 높이는 `.page-hero`의 `min-height`에서 조정합니다.
 
 ## 이전 페이지 구성 (2026-11-30 ~ 12-02, 원페이지)
 
@@ -139,6 +148,7 @@
 
 | 날짜 | 내용 |
 | --- | --- |
+| 2026-12-03 | 성인시즌강습·주니어시즌강습·코치진 배너 사진을 사용자가 보낸 3장으로 교체. `assets/media/banner/`에 PC(1920px)·모바일용(900px 인물 크롭)을 넣고, 1199px 이하에서는 `<picture>`로 모바일용 사진을 쓰도록 분리. 배너 크롭 위치를 화면 폭 세 구간(≥1600 / 1200–1599 / ≤1199)으로 나눠 인물 머리가 잘리지 않게 조정하고, 첫 페이지 4분할 카드 01·02 썸네일도 같은 사진(3:4 크롭)으로 통일. |
 | 2026-12-03 | 서브 페이지 7개의 상단 헤더를 **현장 사진 풀블리드 배너**로 교체(다크 오버레이 + 흰 글씨, 페이지별 사진·크롭 위치 지정). 페이지 헤더를 `.panel`·`.section-head` 밖 `<header class="page-hero">`로 옮기고, 페이지 상단 여백은 배너가 대신합니다. |
 | 2026-12-03 | 사용자 "왜 첫페이지에 내용이 전부 나와?" → **첫 페이지와 상세 페이지 분리**. 첫 페이지는 히어로·프로그램 4분할 카드·핵심 강점·단체사진·영상만 남기고, 성인·주니어·프리미엄·시합대비·시합특강·코치진·문의하기(오시는 길 포함)를 해시 라우팅 서브 페이지로 나눴다. PC 상단 드롭다운 메뉴, 모바일 드로어 계층 메뉴, 브레드크럼, 페이지 하단 이동 카드, 푸터 사이트 메뉴 추가. |
 | 2026-12-02 | 히어로 배경 전환 속도를 약 2배 빠르게(사진 1장 6.8초→3.5초, 크로스페이드 1.4초→0.9초, 켄 번즈 8.4초→4.4초). 영상 2편은 기존처럼 끝까지 재생 후 넘어갑니다. |
