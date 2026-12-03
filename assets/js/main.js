@@ -25,8 +25,8 @@
        (Y값이 클수록 사진 아래쪽이 화면으로 올라온다) */
     var MEDIA = [
       { s: "p01", pos: "center 64%" },   /* 단체 정면, 인물이 사진 중하단 */
-      { s: "p02", pos: "center 47%" },
-      { s: "clip01", v: 1, dur: 7.6, pos: "center 60%" },
+      { s: "p02", pos: "center 58%" },
+      { s: "clip01", v: 1, dur: 7.6, pos: "center 50%" },
       { s: "p03", pos: "center 66%" },   /* 아이들·강사가 하단에 크게 */
       { s: "p04", pos: "center 41%" },
       { s: "p05", pos: "center 51%" },   /* 다섯 명 얼굴이 사진 중앙 */
@@ -37,13 +37,13 @@
       { s: "p10", pos: "center 93%" },   /* 단체가 사진 맨 아래 */
       { s: "p11", pos: "center 45%" },
       { s: "p12", pos: "center 50%" },   /* 파노라마: 세로 크롭 없음 */
-      { s: "p13", pos: "center 28%" },
+      { s: "p13", pos: "center 0%" },
       { s: "p14", pos: "center 47%" },
       { s: "clip02", v: 1, dur: 9.1, pos: "center 54%" }, /* 횃불 야간 */
       { s: "p15", pos: "center 23%" },
       { s: "p16", pos: "center 72%" },   /* 깃발 든 아이들이 사진 하단 */
       { s: "p17", pos: "center 36%" },
-      { s: "p18", pos: "center 21%" }
+      { s: "p18", pos: "center 28%" }
     ];
 
     /* 매번 같은 순서가 아니라 무작위 순서로 재생 (Fisher-Yates) */
