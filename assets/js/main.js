@@ -30,12 +30,12 @@
       { s: "p03", pos: "center 66%" },   /* 아이들·강사가 하단에 크게 */
       { s: "p04", pos: "center 41%" },
       { s: "p05", pos: "center 51%" },   /* 다섯 명 얼굴이 사진 중앙 */
-      { s: "p06", pos: "center 23%" },   /* 근접 촬영, 얼굴이 위쪽 */
+      { s: "p06", pos: "center 14%" },   /* 근접 촬영, 얼굴이 위쪽 */
       { s: "p07", pos: "center 58%" },
       { s: "p08", pos: "center 24%" },
       { s: "p09", pos: "center 51%" },   /* 서 있는 줄이 중앙, 무릎 앉은 줄은 아래 */
       { s: "p10", pos: "center 93%" },   /* 단체가 사진 맨 아래 */
-      { s: "p11", pos: "center 45%" },
+      { s: "p11", pos: "center 38%" },
       { s: "p12", pos: "center 50%" },   /* 파노라마: 세로 크롭 없음 */
       { s: "p13", pos: "center 0%" },
       { s: "p14", pos: "center 47%" },
