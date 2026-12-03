@@ -680,23 +680,24 @@ table.sched td .dash { color: var(--ink-3); }
 .coach li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 4px; height: 4px; border-radius: 50%; background: var(--line); }
 .coach .lvl { margin-top: auto; font-size: 0.78rem; color: var(--ink-3); }
 
-/* 코치 프로필 사진 — 카드 우측 상단 썸네일, 누르면 원본을 크게 본다 */
-.coach-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-.coach-id { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding-top: 2px; }
+/* 코치 프로필 사진 — 카드 오른쪽 위 모서리에 붙는 썸네일, 누르면 원본을 크게 본다 */
+.coach-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .coach-photo {
   flex: 0 0 auto;
-  width: 96px;
+  width: 108px;
   aspect-ratio: 4 / 5;
-  margin: -4px -2px 0 0;
+  /* 카드 위쪽 여백(24px) + 역할 줄 높이(0.72rem × 1.5) + 카드 간격(12px)만큼 끌어올려
+     사진 윗변을 카드 윗변에 맞춘다. 이름은 옆 카드와 같은 높이에 남는다. */
+  margin: calc(-36px - 0.72rem * 1.5) -22px 0 0;
   padding: 0;
-  border: 1px solid var(--line-soft);
-  border-radius: 14px;
+  border: 0;
+  border-left: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 0 19px 0 16px;
   background: var(--bg-soft);
   overflow: hidden;
   position: relative;
   cursor: zoom-in;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 .coach-photo img {
   width: 100%;
@@ -721,7 +722,6 @@ table.sched td .dash { color: var(--ink-3); }
   opacity: 0;
   transition: opacity 0.25s ease;
 }
-.coach-photo:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16); transform: translateY(-1px); }
 .coach-photo:hover img,
 .coach-photo:focus-visible img { transform: scale(1.05); }
 .coach-photo:hover::after,
@@ -751,11 +751,10 @@ table.sched td .dash { color: var(--ink-3); }
 }
 .lightbox-figure img {
   width: auto;
+  height: auto;
   max-width: 100%;
   max-height: calc(100vh - 150px);
-  object-fit: contain;
   border-radius: 20px;
-  background: #111;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
 }
 .lightbox-figure figcaption { margin: 0; font-size: 0.84rem; line-height: 1.55; color: rgba(255, 255, 255, 0.84); text-align: center; }
@@ -795,7 +794,7 @@ body.is-locked { overflow: hidden; }
 .coach-group-title span { font-size: 0.78rem; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
 
 @media (max-width: 834px) {
-  .coach-photo { width: 112px; border-radius: 16px; }
+  .coach-photo { width: 124px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .coach-photo img { transition: none; }
