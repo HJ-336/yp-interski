@@ -12,21 +12,89 @@
 }
 
 /* ---------- sub page layout ---------- */
-.page-section { padding: calc(var(--nav-h) + 48px) 0 96px; }
+.page-section { padding: 0 0 96px; }
 .page-section .panel { padding-top: 0; }
-.page-section .panel-head,
-.page-section .section-head {
-  margin-bottom: 38px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--line-soft);
+.page-hero + .wrap { padding-top: 52px; }
+
+/* ---------- sub page photo banner (full bleed) ---------- */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 424px;
+  padding: calc(var(--nav-h) + 60px) 0 54px;
+  overflow: hidden;
+  background: #0b0f14;
+  color: #fff;
 }
-.page-section .panel-head h1,
-.page-section .section-head h1 {
-  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
-  letter-spacing: -0.035em;
+.page-hero-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
 }
-.page-section .panel-head .eyebrow,
-.page-section .section-head .eyebrow { margin-bottom: 12px; }
+.page-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 12, 18, 0.6) 0%, rgba(8, 12, 18, 0.26) 26%, rgba(8, 12, 18, 0.42) 62%, rgba(8, 12, 18, 0.8) 100%),
+    linear-gradient(90deg, rgba(8, 12, 18, 0.58) 0%, rgba(8, 12, 18, 0.24) 52%, rgba(8, 12, 18, 0.02) 100%);
+}
+.page-hero-inner { position: relative; z-index: 2; }
+.page-hero .crumbs { margin-bottom: 30px; }
+.page-hero .crumbs a { color: rgba(255, 255, 255, 0.84); }
+.page-hero .crumbs a:hover { color: #fff; }
+.page-hero .crumbs .sep { color: rgba(255, 255, 255, 0.34); }
+.page-hero .crumbs [aria-current="page"] { color: #fff; }
+.page-hero .crumbs { color: rgba(255, 255, 255, 0.62); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4); }
+
+.page-hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.page-hero-text { max-width: 760px; }
+.page-hero .eyebrow {
+  margin-bottom: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+}
+.page-hero h1 {
+  font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+  letter-spacing: -0.04em;
+  color: #fff;
+  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.26);
+}
+.page-hero-desc {
+  margin: 16px 0 0;
+  max-width: 60ch;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.87);
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.5);
+}
+.page-hero .chip {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #fff;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  text-shadow: none;
+}
+.page-hero .chip.soon {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.55);
+}
 
 /* ---------- breadcrumbs ---------- */
 .crumbs {
@@ -185,14 +253,22 @@
 
 /* ---------- responsive ---------- */
 @media (max-width: 834px) {
-  .page-section { padding: calc(var(--nav-h) + 32px) 0 68px; }
-  .page-section .panel-head,
-  .page-section .section-head { margin-bottom: 30px; padding-bottom: 22px; }
+  .page-section { padding-bottom: 68px; }
+  .page-hero { min-height: 352px; padding: calc(var(--nav-h) + 46px) 0 44px; }
+  .page-hero .crumbs { margin-bottom: 24px; }
+  .page-hero + .wrap { padding-top: 42px; }
   .page-nav { margin-top: 44px; padding-top: 26px; }
 }
 @media (max-width: 640px) {
-  .page-section { padding: calc(var(--nav-h) + 24px) 0 56px; }
+  .page-section { padding-bottom: 56px; }
+  .page-hero { min-height: 312px; padding: calc(var(--nav-h) + 34px) 0 34px; }
+  .page-hero h1 { font-size: clamp(1.7rem, 7.6vw, 2.1rem); }
+  .page-hero-desc { margin-top: 12px; font-size: 0.92rem; line-height: 1.6; }
+  .page-hero .eyebrow { font-size: 0.72rem; margin-bottom: 10px; }
+  .page-hero .chip { font-size: 0.7rem; padding: 3px 9px; }
+  .page-hero + .wrap { padding-top: 34px; }
   .crumbs { font-size: 0.76rem; margin-bottom: 22px; }
+  .page-hero .crumbs { margin-bottom: 18px; }
   .page-nav-links { grid-template-columns: 1fr; }
   .page-nav-cta .btn { flex: 1 1 auto; }
   .card-grid.single { grid-template-columns: 1fr; }
